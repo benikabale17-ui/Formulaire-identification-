@@ -1,0 +1,30 @@
+FORMULAIRE D'IDENTIFICATION — VERSION PWA
+
+CONTENU
+- index.html : application
+- manifest.webmanifest : identité et paramètres d'installation
+- service-worker.js : cache et fonctionnement hors ligne
+- icons/ : icônes de l'application
+
+INSTALLATION SUR PC
+1. Publiez TOUS les fichiers et le dossier icons sur un hébergement HTTPS
+   (par exemple GitHub Pages). Gardez index.html à la racine du dépôt.
+2. Ouvrez l'adresse publiée avec Microsoft Edge ou Google Chrome.
+3. Dans Edge : menu ⋯ > Applications > Installer ce site en tant qu’application.
+   Dans Chrome : icône Installer dans la barre d'adresse, ou menu ⋮ >
+   Diffuser, enregistrer et partager > Installer la page comme application
+   (le libellé peut varier selon la version).
+4. Confirmez l'installation. L'application apparaîtra dans le menu Démarrer
+   et pourra être épinglée à la barre des tâches ou au bureau.
+
+IMPORTANT
+- Une PWA ne s'installe pas en ouvrant simplement index.html depuis un dossier.
+  Elle doit être servie par HTTPS (ou localhost).
+- Téléversez tous les fichiers, pas seulement index.html.
+- Les fiches sont enregistrées localement dans le navigateur/appareil.
+  Elles ne sont pas automatiquement synchronisées entre plusieurs appareils.
+- L'envoi WhatsApp ouvre une conversation avec le texte classé par rubriques.
+  La personne doit vérifier le destinataire et appuyer sur Envoyer.
+  La photo passeport doit être jointe séparément.
+- Les données d'identification sont personnelles : recueillez le consentement
+  de la personne et ne publiez jamais des fiches remplies dans le dépôt public.

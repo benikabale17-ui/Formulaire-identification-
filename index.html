@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2d50">
+  <meta name="description" content="Application professionnelle de collecte et de gestion des fiches d’identification.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Identification">
+<title>Formulaire d'identification</title>
+<style>
+:root{--navy:#0b2d50;--blue:#1768a8;--blue2:#2588c8;--blue-soft:#eaf4fc;--red:#c83d4b;--red-soft:#fff0f1;--bg:#eef4fa;--ink:#17283b;--muted:#65758a;--line:#d9e4ef;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 8% 8%,#dcecf9 0,transparent 28%),linear-gradient(180deg,#f5f8fc 0%,#edf3f9 100%);font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink)}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#092744 0%,#104d80 48%,#2384c0 100%);color:white;padding:36px 16px 31px;text-align:center;border-bottom:5px solid var(--red);box-shadow:0 10px 28px #0b315522}
+header:before,header:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff28;border-radius:50%;width:270px;height:270px;top:-165px;animation:orbit 18s linear infinite}
+header:before{left:-65px}
+header:after{right:-65px;animation-direction:reverse;animation-duration:23s}
+header h1{position:relative;margin:0;font-size:clamp(21px,4vw,29px);font-weight:900;letter-spacing:1.2px;text-shadow:0 2px 10px #00182d55;animation:fadeDown .7s ease both}
+header p{position:relative;margin:10px 0 0;font-size:13px;opacity:.94;animation:fadeUp .8s .12s ease both}
+main{max-width:940px;margin:24px auto;padding:0 13px 42px}
+.panel{position:relative;background:rgba(255,255,255,.97);border:1px solid #d8e4ef;border-radius:17px;padding:20px;margin-bottom:17px;box-shadow:0 8px 25px #163b5a0c;animation:riseIn .55s ease both;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.panel:hover{transform:translateY(-2px);box-shadow:0 13px 30px #163b5a14;border-color:#c3d9eb}
+h2{display:flex;align-items:center;gap:11px;font-size:16px;color:var(--navy);margin:0 0 17px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+h2:before{content:"";display:block;width:5px;height:25px;border-radius:5px;background:linear-gradient(180deg,var(--red),#e47780);flex:none;box-shadow:0 2px 7px #c83d4b35}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 17px}
+.field{min-width:0}
+label{display:block;font-weight:750;font-size:12px;color:#344b63;margin-bottom:7px;letter-spacing:.18px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #cbd9e6;border-radius:11px;background:#fbfdff;font:15px Arial;color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s,transform .2s}
+input::placeholder,textarea::placeholder{color:#9aa8b7}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);background:white;box-shadow:0 0 0 4px #1768a81a;transform:translateY(-1px)}
+input[readonly]{background:#eef4fa;color:var(--navy);font-weight:800}
+textarea{min-height:105px;resize:vertical}
+.photo-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:15px;background:linear-gradient(135deg,#f7fbff,#edf5fc);border:1px dashed #a9c5dc;border-radius:14px}
+#preview{width:110px;height:132px;border:3px solid white;outline:1px solid #c7d7e6;border-radius:11px;object-fit:cover;background:#edf3f8;box-shadow:0 5px 15px #183b5b18;transition:transform .25s ease}
+#preview:hover{transform:scale(1.035)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:11px;padding:13px 18px;font-weight:800;font-size:13px;cursor:pointer;transition:filter .18s,transform .18s,box-shadow .18s;letter-spacing:.2px}
+button:hover{filter:brightness(1.04);transform:translateY(-2px)}
+button:active{transform:translateY(0) scale(.98)}
+.primary{background:linear-gradient(135deg,var(--navy),var(--blue),var(--blue2));background-size:180% 180%;color:white;box-shadow:0 5px 13px #1768a83b;animation:blueShimmer 7s ease infinite}
+.secondary{background:linear-gradient(180deg,#f3f8fd,#e6f1fa);color:var(--navy);border:1px solid #d1e2f0}
+.danger{background:var(--red-soft);color:#a72c3a;border:1px solid #f2cbd0}
+#status{font-size:13px;color:var(--blue);margin-top:13px;min-height:18px;font-weight:700}
+#records{display:grid;gap:10px}
+.record{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:13px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fcfdff;transition:transform .2s,box-shadow .2s}
+.record:hover{transform:translateX(3px);box-shadow:0 5px 14px #163b5a10}
+.record strong{display:block;color:var(--navy)}.record small{color:var(--muted);display:block;margin-top:4px}
+.record-actions{display:flex;gap:6px;flex-wrap:wrap}
+.record-actions button{padding:9px 11px;font-size:11px}
+.search{margin-bottom:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.55}
+#savedPanel{border-top:4px solid var(--red)}
+.programmer{max-width:940px;margin:0 auto 26px;padding:0 13px}
+.programmer-card{position:relative;overflow:hidden;background:linear-gradient(120deg,#092744,#104d80 70%,#1768a8);color:white;border-radius:16px;padding:22px 20px;box-shadow:0 8px 22px #0b31551c;text-align:center}
+.programmer-card:after{content:"</>";position:absolute;right:15px;top:2px;font-size:62px;font-weight:900;color:#ffffff12;letter-spacing:-5px;pointer-events:none}
+.programmer-title{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#b9d9f2;font-weight:800;margin-bottom:9px}
+.programmer-name{font-size:19px;font-weight:900;letter-spacing:.4px}
+.programmer-role{font-size:13px;color:#e3f1fc;margin-top:5px}
+.programmer-contact{display:flex;justify-content:center;align-items:center;gap:9px 22px;flex-wrap:wrap;margin-top:13px;font-size:12px;color:#f3f8fd}
+.programmer-contact a{color:inherit;text-decoration:none}
+.programmer-contact a:hover{text-decoration:underline;color:white}
+.footer-line{height:3px;width:54px;background:var(--red);border-radius:4px;margin:15px auto 0}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes blueShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(max-width:600px){header{padding:28px 13px 25px}main{margin-top:14px}.panel{padding:15px;border-radius:14px}.grid{grid-template-columns:1fr;gap:13px}.record{align-items:flex-start;flex-direction:column}.record-actions{width:100%}.record-actions button{flex:1}.actions button{flex:1}.programmer-card{padding:16px}.programmer-name{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{body{background:white}header{background:white;color:black;padding:8px;border-bottom:2px solid #999;box-shadow:none}header:before,header:after,header p,.no-print,.actions,#savedPanel,.programmer{display:none!important}main{max-width:none;margin:0;padding:0}.panel{box-shadow:none;border:0;padding:6px;margin:0;animation:none}h2{color:black}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}input,select,textarea{border:0;border-bottom:1px solid #aaa;border-radius:0;padding:4px 0;font-size:12px;background:white}label{font-size:11px}.field{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>FORMULAIRE D'IDENTIFICATION</h1>
+  <p>Gestion sécurisée des fiches · Fonctionnement hors ligne</p>
+</header>
+<main>
+<form id="personForm">
+<section class="panel">
+<h2>A. Identification personnelle</h2>
+<div class="grid">
+<div class="field"><label for="nom">Nom *</label><input id="nom" name="nom" required autocomplete="family-name"></div>
+<div class="field"><label for="postnom">Post-nom</label><input id="postnom" name="postnom"></div>
+<div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name"></div>
+<div class="field"><label for="sexe">Sexe</label><select id="sexe" name="sexe"><option value="">-- Choisir --</option><option>Masculin</option><option>Féminin</option><option>Autre</option></select></div>
+<div class="field"><label for="lieuNaissance">Lieu de naissance</label><input id="lieuNaissance" name="lieuNaissance"></div>
+<div class="field"><label for="dateNaissance">Date de naissance</label><input id="dateNaissance" name="dateNaissance" type="date"></div>
+<div class="field"><label for="age">Âge (calculé automatiquement)</label><input id="age" name="age" type="number" readonly placeholder="Calcul automatique"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>B. Informations familiales</h2>
+<div class="grid">
+<div class="field"><label for="pere">Nom du père</label><input id="pere" name="pere"></div>
+<div class="field"><label for="mere">Nom de la mère</label><input id="mere" name="mere"></div>
+<div class="field"><label for="etatCivil">État civil</label><select id="etatCivil" name="etatCivil"><option value="">-- Choisir --</option><option>Célibataire</option><option>Marié(e)</option><option>Divorcé(e)</option><option>Veuf / Veuve</option></select></div>
+<div class="field"><label for="conjoint">Nom de l'époux ou de l'épouse</label><input id="conjoint" name="conjoint"></div>
+<div class="field"><label for="enfants">Nombre d'enfants</label><input id="enfants" name="enfants" type="number" min="0" step="1" value="0"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>C. Origine et résidence</h2>
+<div class="grid">
+<div class="field"><label for="pays">Pays d'origine</label><input id="pays" name="pays"></div>
+<div class="field"><label for="province">Province d'origine</label><input id="province" name="province"></div>
+<div class="field"><label for="territoire">Territoire d'origine</label><input id="territoire" name="territoire"></div>
+<div class="field"><label for="quartier">Quartier</label><input id="quartier" name="quartier"></div>
+<div class="field"><label for="avenue">Avenue</label><input id="avenue" name="avenue"></div>
+<div class="field"><label for="numeroAvenue">N° de l'avenue</label><input id="numeroAvenue" name="numeroAvenue"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>D. Fonction et formation</h2>
+<div class="grid">
+<div class="field"><label for="fonction">Fonction</label><input id="fonction" name="fonction"></div>
+<div class="field"><label for="diplome">Diplôme obtenu</label><input id="diplome" name="diplome"></div>
+</div>
+</section>
+
+<section class="panel" id="photoPanel">
+<h2>E. Photo passeport et avis</h2>
+<div class="photo-wrap">
+<img id="preview" alt="Aperçu de la photo passeport">
+<div class="field" style="flex:1;min-width:200px">
+<label for="photo">Choisir une photo passeport</label>
+<input id="photo" type="file" accept="image/*" capture="environment">
+<p class="note">La photo est enregistrée avec la fiche sur ce téléphone. Choisissez une image JPG ou PNG.</p>
+</div>
+</div>
+<div class="field" style="margin-top:14px"><label for="avis">Avis / Observations</label><textarea id="avis" name="avis" placeholder="Écrivez vos observations ici..."></textarea></div>
+</section>
+
+<section class="panel no-print">
+<h2>Commandes</h2>
+<div class="actions">
+<button class="primary" type="submit" id="saveBtn">Sauvegarder</button>
+<button class="secondary" type="button" id="shareBtn">Envoyer / partager</button>
+<button class="secondary" type="button" id="printBtn">Imprimer</button>
+<button class="secondary" type="button" id="newBtn">Nouveau formulaire</button>
+ <button class="secondary" type="button" id="installBtn" hidden>Installer l’application</button>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<p class="note">« Envoyer / partager » prépare la fiche dans WhatsApp, avec les informations classées par rubriques A à E. Vérifiez le destinataire puis appuyez sur Envoyer dans WhatsApp. La photo passeport doit être jointe séparément. La sauvegarde locale fonctionne sans Internet. Ne transmettez les données personnelles qu’avec l’accord de la personne concernée.</p>
+</section>
+</form>
+
+<section class="panel no-print" id="savedPanel">
+<h2>Fiches sauvegardées</h2>
+<input class="search" id="search" type="search" placeholder="Rechercher par nom, post-nom ou prénom...">
+<div id="records"></div>
+<div class="actions" style="margin-top:14px">
+<button class="secondary" type="button" id="exportBtn">Exporter une copie de sauvegarde</button>
+<button class="secondary" type="button" id="importBtn">Importer une sauvegarde</button>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+</div>
+<p class="note">Conseil : exportez régulièrement une copie JSON et gardez-la dans un endroit sûr. Effacer les données du navigateur ou désinstaller le navigateur peut faire perdre les fiches locales.</p>
+</section>
+</main>
+
+<section class="programmer" aria-label="Informations du programmeur">
+  <div class="programmer-card">
+    <div class="programmer-title">Programmeur</div>
+    <div class="programmer-name">Béni KABALÉ</div>
+    <div class="programmer-role">Ingénieur Informaticien</div>
+    <div class="programmer-contact">
+      <span>☎ <a href="tel:+243825782013">+243 82 578 2013</a></span>
+      <span>✉ <a href="mailto:benikabale17@gmail.com">benikabale17@gmail.com</a></span>
+    </div>
+    <div class="footer-line"></div>
+  </div>
+</section>
+
+
+<script>
+"use strict";
+const DB_NAME = "IdentificationHorsLigneDB";
+const STORE = "fiches";
+let db;
+let currentId = null;
+let photoData = "";
+
+const $ = id => document.getElementById(id);
+const form = $("personForm");
+const statusBox = $("status");
+
+function showStatus(message){ statusBox.textContent = message; }
+
+function openDatabase(){
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open(DB_NAME,1);
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      if(!database.objectStoreNames.contains(STORE)){
+        database.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});
+      }
+    };
+    request.onsuccess = ()=>resolve(request.result);
+    request.onerror = ()=>reject(request.error);
+  });
+}
+function transaction(mode="readonly"){
+  return db.transaction(STORE,mode).objectStore(STORE);
+}
+function getAll(){
+  return new Promise((resolve,reject)=>{
+    const req=transaction().getAll();
+    req.onsuccess=()=>resolve(req.result.sort((a,b)=>b.id-a.id));
+    req.onerror=()=>reject(req.error);
+  });
+}
+function saveRecord(record){
+  return new Promise((resolve,reject)=>{
+    const store=transaction("readwrite");
+    const req=record.id ? store.put(record) : store.add(record);
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+function deleteRecord(id){
+  return new Promise((resolve,reject)=>{
+    const req=transaction("readwrite").delete(Number(id));
+    req.onsuccess=()=>resolve();
+    req.onerror=()=>reject(req.error);
+  });
+}
+function readForm(){
+  const data={};
+  for(const el of form.querySelectorAll("[name]")) data[el.name]=el.value.trim();
+  data.photo=photoData;
+  data.updatedAt=new Date().toISOString();
+  return data;
+}
+function fillForm(record){
+  for(const el of form.querySelectorAll("[name]")){
+    if(record[el.name] !== undefined) el.value=record[el.name];
+  }
+  photoData=record.photo || "";
+  $("preview").src=photoData || "";
+  currentId=record.id;
+  showStatus("Fiche n° "+record.id+" chargée. Vous pouvez la modifier puis sauvegarder.");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function clearForm(){
+  form.reset(); currentId=null; photoData=""; $("preview").removeAttribute("src");
+  $("age").value=""; showStatus("Nouveau formulaire prêt.");
+}
+function calculateAge(){
+  const value=$("dateNaissance").value;
+  if(!value){$("age").value="";return;}
+  const birth=new Date(value+"T00:00:00");
+  if(Number.isNaN(birth.getTime())){$("age").value="";return;}
+  const today=new Date();
+  let age=today.getFullYear()-birth.getFullYear();
+  const beforeBirthday=today.getMonth()<birth.getMonth() ||
+    (today.getMonth()===birth.getMonth() && today.getDate()<birth.getDate());
+  if(beforeBirthday) age--;
+  $("age").value=age>=0?age:"";
+}
+$("dateNaissance").addEventListener("change",calculateAge);
+$("photo").addEventListener("change",()=>{
+  const file=$("photo").files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){showStatus("Veuillez choisir un fichier image.");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{photoData=reader.result;$("preview").src=photoData;};
+  reader.onerror=()=>showStatus("Impossible de lire cette photo.");
+  reader.readAsDataURL(file);
+});
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  try{
+    const record=readForm();
+    if(currentId)record.id=currentId;
+    const id=await saveRecord(record);
+    currentId=id;
+    showStatus("Fiche n° "+id+" sauvegardée avec succès sur ce téléphone.");
+    await renderRecords();
+  }catch(error){showStatus("Erreur de sauvegarde : "+error.message);}
+});
+function recordText(r){
+  const clean = value => String(value ?? "").trim();
+  const line = (label, value) => clean(value) ? `• ${label} : ${clean(value)}` : "";
+  const section = (title, rows) => {
+    const content = rows.map(([label, value]) => line(label, value)).filter(Boolean);
+    return content.length ? `*${title}*\n${content.join("\n")}` : "";
+  };
+
+  const sections = [
+    section("A. IDENTIFICATION PERSONNELLE", [
+      ["Nom", r.nom], ["Post-nom", r.postnom], ["Prénom", r.prenom],
+      ["Sexe", r.sexe], ["Lieu de naissance", r.lieuNaissance],
+      ["Date de naissance", r.dateNaissance], ["Âge", r.age]
+    ]),
+    section("B. INFORMATIONS FAMILIALES", [
+      ["Nom du père", r.pere], ["Nom de la mère", r.mere],
+      ["État civil", r.etatCivil], ["Nom de l'époux / épouse", r.conjoint],
+      ["Nombre d'enfants", r.enfants]
+    ]),
+    section("C. ORIGINE ET RÉSIDENCE", [
+      ["Pays d'origine", r.pays], ["Province d'origine", r.province],
+      ["Territoire d'origine", r.territoire], ["Quartier", r.quartier],
+      ["Avenue", r.avenue], ["N° de l'avenue", r.numeroAvenue]
+    ]),
+    section("D. FONCTION ET FORMATION", [
+      ["Fonction", r.fonction], ["Diplôme obtenu", r.diplome]
+    ]),
+    section("E. AVIS ET OBSERVATIONS", [
+      ["Avis / Observations", r.avis]
+    ])
+  ].filter(Boolean);
+
+  return [
+    "*FORMULAIRE D'IDENTIFICATION*",
+    `*Référence :* ${r.id ? "N° " + r.id : "Nouvelle fiche"}`,
+    "━━━━━━━━━━━━━━━━━━━━",
+    ...sections,
+    "━━━━━━━━━━━━━━━━━━━━",
+    "_Fiche transmise depuis l'application Formulaire d'identification._",
+    "_Photo passeport : à joindre séparément dans WhatsApp si nécessaire._"
+  ].join("\n\n");
+}
+const WHATSAPP_NUMBER = "243825782013";
+function sendToWhatsApp(record){
+  if(!record.nom){
+    showStatus("Saisissez au moins le nom avant l’envoi.");
+    return;
+  }
+  const message = recordText(record) +
+    "\n\nEnvoyé depuis l’application Formulaire d’identification.";
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank", "noopener,noreferrer");
+  showStatus("La fiche classée par rubriques est prête dans WhatsApp. Vérifiez le destinataire puis appuyez sur Envoyer.");
+}
+$("shareBtn").addEventListener("click",()=>{
+  let record=readForm();
+  if(currentId)record.id=currentId;
+  sendToWhatsApp(record);
+});
+$("printBtn").addEventListener("click",()=>window.print());
+$("newBtn").addEventListener("click",clearForm);
+
+async function renderRecords(){
+  const query=$("search").value.toLocaleLowerCase("fr");
+  const records=await getAll();
+  const filtered=records.filter(r=>([r.nom,r.postnom,r.prenom].join(" ")).toLocaleLowerCase("fr").includes(query));
+  const target=$("records"); target.replaceChildren();
+  if(!filtered.length){target.textContent="Aucune fiche sauvegardée.";return;}
+  for(const r of filtered){
+    const item=document.createElement("div");item.className="record";
+    const info=document.createElement("div");
+    const name=document.createElement("strong");
+    name.textContent="N° "+r.id+" — "+[r.nom,r.postnom,r.prenom].filter(Boolean).join(" ");
+    const small=document.createElement("small");small.textContent=(r.sexe||"Sexe non précisé")+" · "+(r.updatedAt?new Date(r.updatedAt).toLocaleDateString("fr-FR"):"");
+    info.append(name,small);
+    const actions=document.createElement("div");actions.className="record-actions";
+    const edit=document.createElement("button");edit.className="secondary";edit.textContent="Ouvrir / modifier";
+    edit.addEventListener("click",()=>fillForm(r));
+    const share=document.createElement("button");share.className="secondary";share.textContent="Envoyer";
+    share.addEventListener("click",()=>sendToWhatsApp(r));
+    const del=document.createElement("button");del.className="danger";del.textContent="Supprimer";
+    del.addEventListener("click",async()=>{
+      if(confirm("Supprimer définitivement la fiche n° "+r.id+" de cet appareil ?")){
+        await deleteRecord(r.id);if(currentId===r.id)clearForm();await renderRecords();showStatus("Fiche supprimée.");
+      }
+    });
+    actions.append(edit,share,del);item.append(info,actions);target.append(item);
+  }
+}
+$("search").addEventListener("input",renderRecords);
+$("exportBtn").addEventListener("click",async()=>{
+  const records=await getAll();
+  const blob=new Blob([JSON.stringify({application:"Formulaire d'identification",version:1,records},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download="sauvegarde-identification.json";a.click();URL.revokeObjectURL(url);
+});
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async()=>{
+  const file=$("importFile").files[0];if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    if(!Array.isArray(parsed.records))throw new Error("Format de sauvegarde non reconnu.");
+    if(!confirm("Importer "+parsed.records.length+" fiche(s) ? Les fiches existantes ne seront pas effacées."))return;
+    for(const r of parsed.records){const copy={...r};delete copy.id;await saveRecord(copy);}
+    await renderRecords();showStatus("Importation terminée.");
+  }catch(error){showStatus("Importation impossible : "+error.message);}
+  $("importFile").value="";
+});
+
+(async()=>{
+  try{db=await openDatabase();await renderRecords();}
+  catch(error){showStatus("Le stockage local n'est pas disponible. Ouvrez ce fichier dans un navigateur récent.");}
+})();
+
+// Installation PWA (Chrome, Edge et navigateurs compatibles).
+let deferredInstallPrompt = null;
+const installButton = $("installBtn");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    showStatus("Dans le menu du navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».");
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.hidden = true;
+});
+window.addEventListener("appinstalled", () => {
+  installButton.hidden = true;
+  showStatus("Application installée avec succès.");
+});
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(() => showStatus("Mode hors ligne PWA indisponible pour le moment."));
+  });
+}
+</script>
+</body>
+</html>
